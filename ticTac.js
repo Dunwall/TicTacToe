@@ -25,20 +25,20 @@ const gameBoard = (()=>{
 })();
 
 const gameController = ((playerOneName = 'Player One',playerTwoName='Player Two') =>{
+    const getBoard = gameBoard.getBoard();
     const board = gameBoard;
-    const win = [
+    const winCondition = [
         // Horizontal
-        [1,2,3],
-        [4,5,6],
-        [7,8,9],
+        [0,1,2],
+        [3,4,5],
+        [6,7,8],
         // Vertical
+        [0,3,6],
         [1,4,7],
         [2,5,8],
-        [3,6,9],
         // Diagonals
-        [1,5,9],
-        [2,5,8],
-        [3,5,7],
+        [0,4,8],
+        [2,4,6],
     ];
 
     const players = [
@@ -60,13 +60,30 @@ const gameController = ((playerOneName = 'Player One',playerTwoName='Player Two'
     
     const getActivePlayer = () => activePlayer;
 
+    // PRINT BOARD AFTER A PLAYER IS DONE 
     const printNewBoard = () => {
         board.printBoard();
         console.log(`${getActivePlayer().name}'s turn...`);
     }
 
+    // LOGIC TO LET PERSON PLAY ON CONSOLE
     const playRound = (column) => {
         board.addMarker(column,getActivePlayer().marker);
+        // WIN LOGIC
+        for(let i=0;i<winCondition.length;i++){
+            const condition = winCondition[i];
+            const cellA = getBoard[condition[0]];
+            const cellB = getBoard[condition[1]];
+            const cellC = getBoard[condition[2]];
+            if(cellA === '' && cellB === '' && cellC === ''){
+                continue;
+            }
+            else if(cellA===cellB && cellB===cellC && cellC===cellA){
+                console.log(`${getActivePlayer().name} wins`);
+                break;
+            }
+        }
+
         switchPlayer();
         printNewBoard();
     }
